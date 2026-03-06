@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Savana - E-Commerce</title>
+
+<!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body{
+    scroll-behavior:smooth;
+}
+
+.navbar{
+    background:#0f5132;
+}
+
+.navbar-brand{
+    font-weight:bold;
+    font-size:24px;
+}
+
+.hero{
+    background:linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.6)),
+    url('https://images.unsplash.com/photo-1521334884684-d80222895322');
+    background-size:cover;
+    background-position:center;
+    height:90vh;
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+}
+
+.section-title{
+    font-weight:bold;
+    margin-bottom:40px;
+}
+
+.card:hover{
+    transform:scale(1.05);
+    transition:0.3s;
+}
+
+.footer{
+    background:#0f5132;
+    color:white;
+    padding:20px 0;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+<div class="container">
+<a class="navbar-brand" href="#">Savana</a>
+
+<button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navMenu">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="navMenu">
+<ul class="navbar-nav ms-auto">
+<li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+<li class="nav-item"><a class="nav-link" href="#products">Products</a></li>
+<li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+<li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+<li class="nav-item">
+<a class="nav-link" href="#cart">Cart (<span id="cart-count">0</span>)</a>
+</li>
+</ul>
+</div>
+</div>
+</nav>
+
+<!-- Hero Section -->
+<section id="home" class="hero">
+<div>
+<h1 class="display-4">Welcome to Savana</h1>
+<p class="lead">Trendy Fashion For Everyone</p>
+<a href="#products" class="btn btn-success btn-lg">Shop Now</a>
+</div>
+</section>
+
+<!-- Products -->
+<section id="products" class="container py-5">
+<h2 class="text-center section-title">Our Products</h2>
+<div class="row g-4">
+
+<!-- Product 1 -->
+<div class="col-md-3">
+<div class="card">
+<img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab" class="card-img-top">
+<div class="card-body text-center">
+<h5>T-Shirt</h5>
+<p>₹499</p>
+<button class="btn btn-success" onclick="addToCart('T-Shirt',499)">Add to Cart</button>
+</div>
+</div>
+</div>
+
+<!-- Product 2 -->
+<div class="col-md-3">
+<div class="card">
+<img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d" class="card-img-top">
+<div class="card-body text-center">
+<h5>Dress</h5>
+<p>₹1299</p>
+<button class="btn btn-success" onclick="addToCart('Dress',1299)">Add to Cart</button>
+</div>
+</div>
+</div>
+
+<!-- Product 3 -->
+<div class="col-md-3">
+<div class="card">
+<img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f" class="card-img-top">
+<div class="card-body text-center">
+<h5>Jacket</h5>
+<p>₹1999</p>
+<button class="btn btn-success" onclick="addToCart('Jacket',1999)">Add to Cart</button>
+</div>
+</div>
+</div>
+
+<!-- Product 4 -->
+<div class="col-md-3">
+<div class="card">
+<img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b" class="card-img-top">
+<div class="card-body text-center">
+<h5>Shoes</h5>
+<p>₹2499</p>
+<button class="btn btn-success" onclick="addToCart('Shoes',2499)">Add to Cart</button>
+</div>
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- Cart Section -->
+<section id="cart" class="container py-5">
+<h2 class="text-center section-title">Shopping Cart</h2>
+<ul id="cart-items" class="list-group mb-3"></ul>
+<h4>Total: ₹<span id="total">0</span></h4>
+<button class="btn btn-danger" onclick="clearCart()">Clear Cart</button>
+</section>
+
+<!-- About -->
+<section id="about" class="bg-light py-5">
+<div class="container text-center">
+<h2 class="section-title">About Savana</h2>
+<p>Savana is a modern fashion brand delivering quality and style at affordable prices.</p>
+</div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="container py-5">
+<h2 class="text-center section-title">Contact Us</h2>
+<form>
+<div class="row">
+<div class="col-md-6 mb-3">
+<input type="text" class="form-control" placeholder="Your Name">
+</div>
+<div class="col-md-6 mb-3">
+<input type="email" class="form-control" placeholder="Your Email">
+</div>
+</div>
+<textarea class="form-control mb-3" rows="4" placeholder="Your Message"></textarea>
+<button class="btn btn-success">Send Message</button>
+</form>
+</section>
+
+<!-- Footer -->
+<footer class="footer text-center">
+<p>© 2026 Savana. All Rights Reserved.</p>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+let cart = [];
+let total = 0;
+
+function addToCart(name, price){
+cart.push({name,price});
+total += price;
+updateCart();
+}
+
+function updateCart(){
+document.getElementById("cart-count").innerText = cart.length;
+
+let cartItems = document.getElementById("cart-items");
+cartItems.innerHTML = "";
+
+cart.forEach(item=>{
+let li = document.createElement("li");
+li.classList.add("list-group-item");
+li.innerText = item.name + " - ₹" + item.price;
+cartItems.appendChild(li);
+});
+
+document.getElementById("total").innerText = total;
+}
+
+function clearCart(){
+cart = [];
+total = 0;
+updateCart();
+}
+</script>
+
+</body>
+</html>
